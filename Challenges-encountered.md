@@ -1,0 +1,42 @@
+Some challenges I faced and things I learned when building this project.
+
+### Documentation
+I've never worked on a project with this many pieces over such a long period of time. Even though it's only been a couple months since I've started, I've already forgotten how many of the functions I've written work. I spent some time refactoring and documenting my functions, and doing this has a.) allowed me to develop quicker, and with less mistakes, and b.) allow me a high level view of the function in a black box, pointing me to flaws that I might not have seen.
+
+An example of a flaw I found was the inclusion of an 'auth' parameter in functions externally exposed in my google api adapter. I realized that the authorization process should be internal to the adapter; external functions should only ask for data from google and receive it, not be responsible for authorizing the connection to google.
+
+### Data Currency
+
+Having a common currency when it comes to data is so important. In the design stage, I debated creating my own brand new data structure using the data google returned to me. I realized in writing it, how in-extensible this was. I lost whatever data from google I didn't capture hardcoded, and had to put a lot of effort into transferring from one structure to another. 
+I decided instead to extend the data google returned to me with my own properties. This allows for a much simplier synchronizing process between the two data sources, and for extensibility when google adds new meta-data, or I add new meta-data.
+
+
+### BDD Testing
+
+In this project, I'm using the BDD process, and learning it's pros and cons. 
+Initially, I gravitated towards writing tests for EVERY case a function can receive. After reading more about BDD, I realized this pattern was wasteful ( in time ) and not as effective as focusing on the use-cases of a function. I started thinking about what I am trying to accomplish with the function, and what it will be utilized for. This led to more black-box tests that covered a specific behavior I was trying to accomplish with the software. These tests more accurately tested the use-cases of the functions within, and the behavior of the system in the intended uses, which is the most important component to test.
+
+### Debugging
+
+I've gotten significantly better at debugging my code since I started this project. A technique I've naturally gravitated too is using breakpoints to enclose a smaller and smaller area. The process goes like this.
+
+1.) Set a breakpoint where you know the state of the application is correct
+2.) Set a breakpoint where you know the state of the application is wrong.
+3.) jump through sections of the code, setting the correct breakpoint further along, and lowering the wrong breakpoint once you have jumped to an error state
+4.) repeat until you enclose the error's location
+
+I've found that having comments and descriptions of what the function is doing significantly helps in determining the correct state of the application at that point.
+
+### Sockets vs HTTP
+
+I've committed to use sockets for data-transfer within this application, but I'm realizing some of the pros and cons to using them.
+
+**Pros**
+* They have a low barrier of entry to set up and shoot data across.
+* The data is as custom as you want it and easy to interpret
+
+**Cons**
+* No built-in method of storing meta-data: You must devise your own standards. HTTP has meta-data built in
+* You have to be careful with the events you choose to implement - It's easy to create uneccesary and complex operations (e.g. 'update just this one event with a custom field, then add it to calendar x'), because you are not restricted to the simple to understand REST verbs. 
+
+Sockets provide great power, and that comes with great responsibility 
