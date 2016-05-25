@@ -9,7 +9,8 @@ An example of a flaw I found was the inclusion of an 'auth' parameter in functio
 
 ### Data Currency
 
-Having a common currency when it comes to data is so important. In the design stage, I debated creating my own brand new data structure using the data google returned to me. I realized in writing it, how in-extensible this was. I lost whatever data from google I didn't capture hard-coded, and had to put a lot of effort into transferring from one structure to another. 7
+Having a common currency when it comes to data is so important. In the design stage, I debated creating my own brand new data structure using the data google returned to me. I realized in writing it, how in-extensible this was. I lost whatever data from google I didn't capture hard-coded, and had to put a lot of effort into transferring from one structure to another. 
+
 I decided instead to extend the data google returned to me with my own properties. This allows for a much simpler synchronizing process between the two data sources, and for extensibility when google adds new meta-data, or I add new meta-data.
 
 
