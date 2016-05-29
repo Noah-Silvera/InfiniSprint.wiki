@@ -19,6 +19,8 @@ I decided instead to extend the data google returned to me with my own propertie
 In this project, I'm using the BDD process, and learning it's pros and cons. 
 Initially, I gravitated towards writing tests for EVERY case a function can receive. After reading more about BDD, I realized this pattern was wasteful ( in time ) and not as effective as focusing on the use-cases of a function. 
 
+This was especially true for the google_api tests. All the tests of the api are dependent on other parts of the API. I actually tried to test whether the API was working instead of whether my functions were calling it correctly with all sorts of input. This lead to tests that are useful, but highly coupled and do not test error cases
+
 I started thinking about what I am trying to accomplish with the function, and what it will be utilized for. This led to more black-box tests that covered a specific behavior I was trying to accomplish with the software. These tests more accurately tested the use-cases of the functions within, and the behavior of the system in the intended uses, which is the most important component to test.
 
 ### Debugging
