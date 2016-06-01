@@ -23,6 +23,10 @@ This was especially true for the google_api tests. All the tests of the api are 
 
 I started thinking about what I am trying to accomplish with the function, and what it will be utilized for. This led to more black-box tests that covered a specific behavior I was trying to accomplish with the software. These tests more accurately tested the use-cases of the functions within, and the behavior of the system in the intended uses, which is the most important component to test.
 
+### Testing external API's
+
+In this project, I tried to test my communication with the google calendar api. However, in order to test the API, I had to use the API to see the results. My test cases ended up being so tightly coupled that if one broke, they all did. After struggling to get this to work for a long time, I decided that this testing was more suited to manual work, as I could guarantee the results returned from looking at the google webpage were correct. Manual testing offered both a time and complexity benefit for this type of testing
+
 ### Debugging
 
 I've gotten significantly better at debugging my code since I started this project. A technique I've naturally gravitated too is using breakpoints to enclose a smaller and smaller area. The process goes like this.
