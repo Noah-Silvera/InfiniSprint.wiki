@@ -27,6 +27,9 @@ I started thinking about what I am trying to accomplish with the function, and w
 
 In this project, I tried to test my communication with the google calendar api. However, in order to test the API, I had to use the API to see the results. My test cases ended up being so tightly coupled that if one broke, they all did. After struggling to get this to work for a long time, I decided that this testing was more suited to manual work, as I could guarantee the results returned from looking at the google webpage were correct. Manual testing offered both a time and complexity benefit for this type of testing
 
+### Using external API's
+
+In this project, I'm using googles calendar API. I decided to use their javascript wrappers for the HTTP requests to google, as I thought this would be simpler to work with. However, their methods are not well documented. The HTTP requests however, are well documented. Since the javascript wrapper functions were so badly documented, I was unable to use any but the simplest of them, and resorted to using HTTP requests to communicate with the API.
 ### Debugging
 
 I've gotten significantly better at debugging my code since I started this project. A technique I've naturally gravitated too is using breakpoints to enclose a smaller and smaller area. The process goes like this.
