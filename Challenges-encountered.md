@@ -30,6 +30,11 @@ In this project, I tried to test my communication with the google calendar api. 
 ### Using external API's
 
 In this project, I'm using googles calendar API. I decided to use their javascript wrappers for the HTTP requests to google, as I thought this would be simpler to work with. However, their methods are not well documented. The HTTP requests however, are well documented. Since the javascript wrapper functions were so badly documented, I was unable to use any but the simplest of them, and resorted to using HTTP requests to communicate with the API.
+
+### Build Systems
+
+Using someone else's build system is great. It can get you going without a lot of overhead. But when errors occur, and you don't understand the system, it can be a nightmare to debug. Starting off this project, I used webpack to load and hot-reload all my files. However, I encountered a strange bug in June, which I had no clue how to debug. I did't understand webpack enough to even know where to start. This was not the first time I'd encountered troubles because I didn't understand webpack, so I decided to switch to gulp and express, as I can understand and use that build system, and it will save me time in the long run developing.
+
 ### Debugging
 
 I've gotten significantly better at debugging my code since I started this project. A technique I've naturally gravitated too is using breakpoints to enclose a smaller and smaller area. The process goes like this.
