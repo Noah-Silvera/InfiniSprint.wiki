@@ -63,3 +63,7 @@ I've committed to use sockets for data-transfer within this application, but I'm
 * You have to be careful with the events you choose to implement - It's easy to create uneccesary and complex operations (e.g. 'update just this one event with a custom field, then add it to calendar x'), because you are not restricted to the simple to understand REST verbs. 
 
 Sockets provide great power, and that comes with great responsibility 
+
+### Client server data abstraction
+
+After staying away from the project for a while and coming back to it, I looked at my plan for what to do next. I'm planning to a more informative / complex display to the client, and I noticed that I had planned to change the backend data source to make this easier. I realized that this an inflexible way to design / work. I decided to simplify my data source to allow flexibility in it's interpretation, and add a helper module to intercept and sculpt the received data into a format I want to render it in.
