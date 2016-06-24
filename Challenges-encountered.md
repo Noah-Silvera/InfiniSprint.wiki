@@ -81,3 +81,11 @@ After fixing this, and then immediately encountering more babel trans-piling iss
 After dropping babel, I was quickly able to resolve all other issues with native ES6 and move onto actual development.
 
 Build systems with complex components you have little control over can quickly lead to a lot of time spent in DevOps. Babel and webpack made development easier when they were working. However, they also obscured debugging, produced error messages which took hours to debug, and overall, were more trouble than they are worth. At the very least, I should understand the complex component before I use it in my system. That way, I can make a informed decision on whether it is necessary, and more easily debug it when it breaks.
+
+### Google Sign-in and front end data model architectural decision.
+
+Early on in the app process, I decided I didn't want to deal with client side google authentication. I decided to defer this to the server side. This created unnecessary complexity, and forced me to store my data in a method that reflected the changing client data model very closely. The client did not deal with manipulation of the event lists because it was not allowed to manipulate google events. 
+
+This whole setup introduced much complexity. The server side data-model was complex, the client had many unnecessary interactions. In addition, if I ever wanted to expand the app to allow other users to interact, they would have to authenticate through the client-side, and it would be difficult to incorporate this functionality. After many struggles, I decided to change my architecture have client side google communication, and have a client side data model with processed the insertion and manipulation of calendar events from google. 
+
+This new architecture allows for simple communication with the server to simply store a list of events with a rank and information from google. The client has it's own complex data model which matches the UI display. If I ever wanted to change the UI display in the future, it will be easier. Rank and Google Calendar Events are fundamental properties of this application, and this is the bare-bones the server stores. This allows future UI changes to be implemented with little to no change to the backend data-model
