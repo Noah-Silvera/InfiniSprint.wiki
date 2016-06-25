@@ -89,3 +89,23 @@ Early on in the app process, I decided I didn't want to deal with client side go
 This whole setup introduced much complexity. The server side data-model was complex, the client had many unnecessary interactions. In addition, if I ever wanted to expand the app to allow other users to interact, they would have to authenticate through the client-side, and it would be difficult to incorporate this functionality. After many struggles, I decided to change my architecture have client side google communication, and have a client side data model with processed the insertion and manipulation of calendar events from google. 
 
 This new architecture allows for simple communication with the server to simply store a list of events with a rank and information from google. The client has it's own complex data model which matches the UI display. If I ever wanted to change the UI display in the future, it will be easier. Rank and Google Calendar Events are fundamental properties of this application, and this is the bare-bones the server stores. This allows future UI changes to be implemented with little to no change to the backend data-model
+
+
+
+### Data model
+
+In the process of moving google event processing client-side, I decided to reevaluate how I was managing data client side.
+
+Before, I was pulling directly from the server DB, and rendering exactly what was there. The server handled interfacing with google, and the DB was the source of truth model.
+
+On the client, I did not have direct access to the DB, so it would be more difficult to process changes to google events. I decided to create a client side data model. I found their are 3 components it needs to communicate with. 
+
+* The server, to update the DB with a list of the event state on the client, and receive messages about updates or errors
+
+* Google, to both receive updates on changed events and send updates to events
+
+* and the User interaction component, the Frame, to both receive messages about changed events or update the user display
+
+Since their is two way communication between each component, and hooks are required to 'listen' for changes to events, I felt a pub-sub architecture would be appropriate for the model interaction. This allows the model to broadcast a general 'data updated' message, with a piece of data general enough for each subscriber to process and use for their own purposes. Likewise, each subscriber can notify the model with a common message format and the model will update it's data. 
+
+This architecture reduces the coupling between the model and any individual component of the system, and reduces code repetition in model interaction. This architecture will be implemented with web sockets.
